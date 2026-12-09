@@ -7,5 +7,15 @@ resource "azurerm_digital_twins_endpoint_eventgrid" "digital_twins_endpoint_even
   eventgrid_topic_secondary_access_key = each.value.eventgrid_topic_secondary_access_key
   name                                 = each.value.name
   dead_letter_storage_secret           = each.value.dead_letter_storage_secret
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

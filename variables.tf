@@ -9,6 +9,11 @@ Required:
     - name
 Optional:
     - dead_letter_storage_secret
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     eventgrid_topic_secondary_access_key = string
     name                                 = string
     dead_letter_storage_secret           = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
