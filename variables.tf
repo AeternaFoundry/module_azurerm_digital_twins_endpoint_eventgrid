@@ -41,6 +41,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.digital_twins_endpoint_eventgrids : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.digital_twins_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.digital_twins_endpoint_eventgrids : (
         length(v.eventgrid_topic_primary_access_key) > 0
       )
     ])
@@ -62,6 +70,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
